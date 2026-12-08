@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahsa Geshvadi | AI/ML Researcher</title>
+<meta name="description" content="Mahsa Geshvadi, AI/ML researcher working on reinforcement learning, vision-language models and foundation models.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ------------------------------------------------------------
+   Warm neutrals with one soft accent (butter yellow).
+   Change them here to restyle the whole site.
+   ------------------------------------------------------------ */
+:root{
+  --glass:   #ECE5DF;  /* page background */
+  --paper:   #F6F1EC;  /* inside the hero frame */
+  --hema:    #231F2A;  /* main text */
+  --violet:  #5E4A6E;  /* links */
+  --accent:  #F1E3B3;  /* soft butter yellow: the color field behind the photo */
+  --accent-deep: #B8932E; /* darker yellow for thin details */
+  --eosin:   var(--accent);
+  --muted:   #776C69;  /* secondary text */
+  --line:    #C9BCB3;  /* frame and rules */
+  --display: "IBM Plex Sans", system-ui, sans-serif;
+  --body:    "IBM Plex Sans", system-ui, sans-serif;
+  --mono:    "IBM Plex Mono", ui-monospace, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--glass);color:var(--hema);font-family:var(--body);
+  font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--violet);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--hema)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent-deep);outline-offset:3px;border-radius:2px}
+
+/* ---------- Top menu ---------- */
+.menu{display:flex;justify-content:space-around;max-width:1100px;margin:0 auto;padding:1.6rem 6vw 1.4rem;
+  font-family:var(--display);font-weight:600;font-size:.95rem}
+.menu a{color:var(--hema);text-decoration:none}
+.menu a:hover{text-decoration:underline;text-decoration-color:var(--accent-deep)}
+
+/* ---------- Hero: framed box, text left, photo right ---------- */
+.hero{padding:0 6vw}
+.frame{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;
+  border:1px solid var(--line);background:var(--paper);min-height:min(78vh,640px)}
+.left{display:flex;align-items:center}
+.hero-text{padding:3rem clamp(1.5rem,4vw,3.5rem)}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(2rem,3.4vw,3rem);
+  line-height:1.12;letter-spacing:-.02em;margin:0 0 .6em;max-width:12em}
+.lede{font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:32ch;margin:0 0 2rem}
+.handle{font-family:var(--mono);font-weight:400;font-size:.88rem;margin:0 0 .6rem;color:var(--muted)}
+.icons{display:flex;gap:.9rem;align-items:center;flex-wrap:wrap}
+.icons a{display:inline-flex;width:2.4rem;height:2.4rem;align-items:center;justify-content:center;
+  border-radius:50%;background:var(--paper);color:var(--hema);border:1px solid var(--line)}
+.icons a:hover{color:var(--paper);background:var(--hema);border-color:var(--hema)}
+.icons svg{width:1.15rem;height:1.15rem;fill:currentColor}
+.icons .cv{width:auto;border-radius:1.2rem;padding:0 1rem;font-family:var(--display);font-weight:600;font-size:.9rem;text-decoration:none}
+
+/* Photo: plain, framed by the box */
+.photo{position:relative;margin:0;border-left:1px solid var(--line);background:var(--accent);
+  display:flex;align-items:center;justify-content:center;padding:clamp(2rem,4vw,3.2rem)}
+.pic{position:relative;width:100%;max-width:380px;aspect-ratio:4/5;background:#E9D9A2;overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.6rem;color:var(--muted);font-family:var(--display);text-align:center;padding:2rem;font-size:.95rem}
+.placeholder b{font-size:4rem;font-weight:700;color:#D3BF7E;letter-spacing:-.04em}
+
+/* Name: the two words rise in once on load */
+h1 .w{display:inline-block}
+.js h1 .w{opacity:0;transform:translateY(.3em)}
+.js.ready h1 .w{opacity:1;transform:none;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js.ready h1 .w:nth-child(3){transition-delay:.15s}
+.js h1 .w{opacity:0;transform:translateY(.35em)}
+@media (prefers-reduced-motion: reduce){
+  .js h1 .w{opacity:1!important;transform:none!important;transition:none!important}
+}
+
+/* ---------- Sections ---------- */
+main{padding:0 6vw}
+section{max-width:1100px;margin:0 auto;padding:7rem 0 0}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(2rem,4.5vw,3.25rem);
+  letter-spacing:-.02em;line-height:1;margin:0 0 2.2rem}
+.about p{max-width:62ch;margin:0 0 1rem}
+
+/* Research: rows, not cards. Venue sits in the left column. */
+.work{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.work li{display:grid;grid-template-columns:13rem 1fr;gap:1.5rem;padding:1.6rem 0;border-bottom:1px solid var(--line)}
+.venue{font-family:var(--mono);font-weight:500;font-size:.85rem;color:var(--muted);padding-top:.25rem}
+.work h3{font-family:var(--display);font-weight:600;font-size:1.35rem;line-height:1.25;letter-spacing:-.01em;margin:0 0 .4rem}
+.work p{margin:0 0 .5rem;max-width:62ch;color:var(--hema)}
+.more{font-family:var(--display);font-size:.95rem;font-weight:600;display:flex;gap:1.2rem;margin:0}
+.result{font-weight:600}
+
+/* Experience: a real timeline, so dates lead */
+.timeline{list-style:none;margin:0;padding:0 0 0 1.6rem;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 2.2rem}
+.timeline li::before{content:"";position:absolute;left:calc(-1.6rem - 7px);top:.55rem;width:12px;height:12px;
+  border-radius:50%;background:var(--glass);border:2px solid var(--muted)}
+.timeline li:first-child::before{background:var(--accent);border-color:var(--accent-deep)}
+.when{font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+.timeline h3{font-family:var(--display);font-weight:600;font-size:1.25rem;margin:.1rem 0 .3rem}
+.timeline p{margin:0;max-width:62ch}
+
+/* Side projects: two columns of short notes */
+.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:2.5rem 3rem}
+.side h3{font-family:var(--display);font-weight:600;font-size:1.2rem;margin:0 0 .35rem}
+.side p{margin:0 0 .4rem}
+
+/* Skills: plain grouped lists */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2rem 3rem}
+.skills h3{font-family:var(--display);font-weight:600;font-size:1.05rem;margin:0 0 .3rem;color:var(--muted)}
+.skills p{margin:0;font-size:1rem}
+
+footer{padding:0 6vw}
+.links{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;font-family:var(--display);font-weight:600;font-size:1rem}
+.links a{color:var(--hema)}
+.foot{max-width:1100px;margin:8rem auto 0;padding:3rem 0 4rem;border-top:1px solid var(--line)}
+footer .big{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.02em;margin:0 0 1rem}
+footer small{display:block;margin-top:2.5rem;color:var(--muted);font-size:.85rem}
+
+@media (max-width:760px){
+  .frame{grid-template-columns:1fr}
+  .photo{order:-1;border-left:0;border-bottom:1px solid var(--line)}
+  .pic{max-width:300px}
+  .menu{justify-content:flex-start;gap:1.2rem;flex-wrap:wrap}
+  .work li{grid-template-columns:1fr;gap:.3rem}
+  section{padding-top:5rem}
+}
+</style>
+</head>
+<body>
+
+<nav class="menu" aria-label="Sections">
+  <a href="#about">About</a>
+  <a href="#work">Research</a>
+  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+</nav>
+
+<header class="hero">
+  <div class="frame">
+    <div class="left">
+      <div class="hero-text">
+        <h1><span class="w">Hi, I’m</span> <span class="w">Mahsa Geshvadi.</span></h1>
+        <p class="lede">I’m an AI/ML researcher. I build models that learn from synthetic data and work on real data they have never seen.</p>
+        <p class="handle">@mahsageshvadi</p>
+        <nav class="icons" aria-label="Profiles">
+          <a href="https://github.com/mahsageshvadi" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+          <a href="https://www.linkedin.com/in/mahsa-geshvadi-13233a124/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z"/></svg></a>
+          <!-- Replace with your Google Scholar URL -->
+          <a href="https://scholar.google.com/" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24"><path d="M12 2 1 9l11 7 9-5.73V17h2V9L12 2Zm-6.5 11.1V17c0 2.2 2.9 4 6.5 4s6.5-1.8 6.5-4v-3.9L12 17.3l-6.5-4.2Z"/></svg></a>
+          <a href="mailto:mgeshvadi@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.2V17h16V7.2l-8 5.3-8-5.3ZM5.6 7 12 11.2 18.4 7H5.6Z"/></svg></a>
+          <a class="cv" href="cv.pdf">CV</a>
+        </nav>
+      </div>
+    </div>
+    <!-- Your photo: save it as photo.jpg next to index.html -->
+    <figure class="photo">
+      <div class="pic">
+        <div class="placeholder"><b>MG</b>Add photo.jpg to show your picture here</div>
+        <img src="photo.jpg" alt="Mahsa Geshvadi" onerror="this.remove()">
+      </div>
+    </figure>
+  </div>
+</header>
+
+<main>
+
+<section class="about" id="about">
+  <h2>About</h2>
+  <p>I'm a Ph.D. candidate in Computer Science at UMass Boston, graduating in May 2027. My research is about learning where labels are scarce: reinforcement learning agents trained only on synthetic data, vision-language models, and foundation models that transfer to new domains.</p>
+  <p>My main project is an agent that follows thin branching structures (blood vessels, nerves, cracks) step by step, builds a connected graph, and stops when it isn't sure instead of guessing.</p>
+  <p>I'm looking for AI/ML research and engineering roles starting June 2027.</p>
+</section>
+
+<section id="work">
+  <h2>Research</h2>
+  <ul class="work">
+    <li>
+      <span class="venue">CVPR 2027, under review</span>
+      <div>
+        <h3>Learn Once, Trace the Unseen: Synthetic-to-Real Curvilinear Graph Extraction via Reinforcement Learning</h3>
+        <p>A topology-preserving RL agent trained only on synthetic curves. It works zero-shot on 4 real datasets (retina, neurons, pavement cracks), <span class="result">beats label-free baselines and matches or beats supervised models on connectivity</span>.</p>
+      </div>
+    </li>
+    <li>
+      <span class="venue">NeurIPS 2026 Workshop (RL4XS)</span>
+      <div>
+        <h3>Learning to Trace: Zero-Shot Connectivity Repair for Vessel Segmentation via Procedural Reinforcement Learning</h3>
+        <p>An RL policy that reconnects broken vessel segmentations and transfers to new imaging types without retraining.</p>
+        <p class="more"><a href="https://neurips.cc/virtual/2026/161763">Paper</a></p>
+      </div>
+    </li>
+    <li>
+      <span class="venue">NeurIPS 2026 Workshop (ASCI)</span>
+      <div>
+        <h3>From Clinical to Preclinical: Transfer and Interpretability of a Human Pathology Foundation Model in Rabbit Histology</h3>
+        <p>A human pathology foundation model transferred to animal tissue (<span class="result">0.97 AUROC</span>), with a sparse autoencoder that finds tumor and immune features without labels.</p>
+        <p class="more"><a href="https://neurips.cc/virtual/2026/172021">Paper</a></p>
+      </div>
+    </li>
+    <li>
+      <span class="venue">SPIE Medical Imaging 2026</span>
+      <div>
+        <h3>When Experts Disagree: Characterizing Imperfect Segmentations from Multiple Annotators When Ground Truth Is Unavailable</h3>
+        <p>A 2,000-case multi-expert dataset that measures where experts disagree, and what that means for training models.</p>
+        <p class="more"><a href="https://doi.org/10.1117/12.3086577">Paper</a></p>
+      </div>
+    </li>
+    <li>
+      <span class="venue">IJCARS 2025</span>
+      <div>
+        <h3>Optimizing Registration Uncertainty Visualization to Support Intraoperative Decision-Making During Brain Tumor Resection</h3>
+        <p>Gaussian-process uncertainty for MRI-to-ultrasound registration, shown to surgeons in ways that support decisions.</p>
+        <p class="more"><a href="https://pubmed.ncbi.nlm.nih.gov/40360961/">Paper</a><a href="https://github.com/mahsageshvadi/UncertaintyVisualization">Code</a></p>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <ol class="timeline" reversed>
+    <li>
+      <span class="when">Jun to Aug 2026, Salt Lake City</span>
+      <h3>Research Associate Intern, University of Utah</h3>
+      <p>Foundation models for digital pathology, sparse-autoencoder interpretability, and an MRI-to-pathology cross-attention model.</p>
+    </li>
+    <li>
+      <span class="when">2022 to present, Boston</span>
+      <h3>Ph.D. Researcher, UMass Boston</h3>
+      <p>Reinforcement learning for graph extraction, vision-language models, and mentoring student projects.</p>
+    </li>
+    <li>
+      <span class="when">Summers 2023 to 2025, Boston</span>
+      <h3>Research Intern, Brigham and Women's Hospital / Harvard Medical School</h3>
+      <p>Multi-expert medical datasets, uncertainty modeling, and uncertainty visualization for surgery.</p>
+    </li>
+    <li>
+      <span class="when">2021 to 2022, Tehran</span>
+      <h3>Data Scientist, Kilid</h3>
+      <p>Real-time data pipelines and NLP models for a real-estate platform.</p>
+    </li>
+  </ol>
+</section>
+
+<section id="projects">
+  <h2>Other projects</h2>
+  <div class="side">
+    <div>
+      <h3>Multi-agent music visualization</h3>
+      <p>LLM agents that plan, critique and refine live visuals from music. Won 2nd place at the UMass Boston AI Hackathon, Dec 2024.</p>
+      <!-- Replace with the project's repo or demo video -->
+      <p class="more"><a href="https://github.com/mahsageshvadi">Demo</a></p>
+    </div>
+    <div>
+      <h3>Boostlet.js (mentor)</h3>
+      <p>Open-source AI plugins for web medical-image viewers. ISBI 2025.</p>
+      <p class="more"><a href="https://boostlet.org/">boostlet.org</a></p>
+    </div>
+    <div>
+      <h3>Multimodal LLMs and charts (mentor)</h3>
+      <p>How well multimodal LLMs read values from charts, compared with people. PacificVis 2025.</p>
+      <p class="more"><a href="https://ieeexplore.ieee.org/abstract/document/11020989">Paper</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div><h3>Machine learning</h3><p>Reinforcement learning (PPO), self-supervised learning, domain generalization, diffusion, uncertainty</p></div>
+    <div><h3>LLMs and multimodal</h3><p>Vision-language models, ViT, fine-tuning, multi-agent systems, RAG</p></div>
+    <div><h3>Foundation models</h3><p>Pathology foundation models, transfer learning, attention, sparse autoencoders, interpretability</p></div>
+    <div><h3>Tools</h3><p>Python, C++, SQL, PyTorch, TensorFlow, Docker, AWS, HPC, Git</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="foot">
+  <p class="big">Let's talk.</p>
+  <p class="links"><a href="mailto:mgeshvadi@gmail.com">mgeshvadi@gmail.com</a><a href="https://www.linkedin.com/in/mahsa-geshvadi-13233a124/">LinkedIn</a><a href="https://github.com/mahsageshvadi">GitHub</a><a href="cv.pdf">CV (PDF)</a></p>
+  <small>Boston, MA. Built by hand and hosted on GitHub Pages.</small>
+ </div>
+</footer>
+
+<script>
+  // Reveal the name once fonts are ready (falls back after 1.2 s)
+  const show = () => document.documentElement.classList.add('ready');
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(show));
+  setTimeout(show, 1200);
+</script>
+</body>
+</html>
